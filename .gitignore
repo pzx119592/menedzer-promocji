@@ -1,0 +1,10 @@
+# Publish only the current plugin source and its README.
+/*
+!/.gitignore
+!/README.md
+!/menedzer-promocji.php
+!/includes/
+/includes/*
+!/includes/baza-danych.php
+!/includes/ceny.php
+!/includes/panel-admina.php
