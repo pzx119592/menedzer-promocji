@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Menedżer Promocji
  * Description: Zarządzanie promocjami czasowymi z licznikiem odliczania dla WooCommerce
- * Version:     1.4.8
+ * Version:     1.4.9
  * Author:      Poradnik Informatyka
  * Text Domain: sale-manager
  */
@@ -10,7 +10,7 @@
 // Zabezpieczenie - blokuje bezpośredni dostęp do pliku przez URL
 if ( ! defined( 'ABSPATH' ) ) exit;
 
-define( 'MP_WERSJA', '1.4.8' );
+define( 'MP_WERSJA', '1.4.9' );
 define( 'MP_DB_WERSJA', '1.1.0' );
 define( 'MP_TABELA', 'mp_promocje' ); // nazwa tabeli w bazie (bez prefiksu wp_)
 define( 'MP_TABELA_HISTORIA_CEN', 'mp_historia_cen' );

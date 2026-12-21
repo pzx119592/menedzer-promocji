@@ -919,6 +919,24 @@ function mp_wyswietl_cene_omnibus_w_petli() {
             transform: translateY(0);
         }
     }
+    /* Kadence pokazuje listę od 576 px. Poniżej tej szerokości wraca do kafelków. */
+    @media (min-width: 576px) {
+        .woocommerce ul.products.products-list-view li.product .mp-price-reference-loop {
+            max-height: none;
+            margin: 4px 0 10px;
+            opacity: 1;
+            transform: none;
+            transition: none;
+        }
+        .woocommerce ul.products.products-list-view li.product .mp-price-reference-loop .mp-price-reference-row {
+            width: auto;
+            animation: none;
+            will-change: auto;
+        }
+        .woocommerce ul.products.products-list-view li.product .mp-price-reference-loop .mp-price-reference-label {
+            white-space: normal;
+        }
+    }
     </style>
     <script>
     (function () {
@@ -926,6 +944,7 @@ function mp_wyswietl_cene_omnibus_w_petli() {
 
         function ustawPrzewijanieCen() {
             var rows = document.querySelectorAll('.mp-price-reference-loop .mp-price-reference-row');
+            var listaDostepna = window.matchMedia('(min-width: 576px)').matches;
 
             rows.forEach(function (row) {
                 var container = row.closest('.mp-price-reference-loop');
@@ -934,6 +953,8 @@ function mp_wyswietl_cene_omnibus_w_petli() {
                 row.classList.remove('mp-price-reference-row-scroll');
                 row.style.removeProperty('--mp-scroll-distance');
                 row.style.removeProperty('--mp-scroll-duration');
+
+                if ( listaDostepna && row.closest('ul.products.products-list-view') ) return;
 
                 var overflow = row.scrollWidth - container.clientWidth;
 
@@ -950,10 +971,19 @@ function mp_wyswietl_cene_omnibus_w_petli() {
             resizeTimer = window.setTimeout(ustawPrzewijanieCen, 120);
         }
 
-        if ( document.readyState === 'loading' ) {
-            document.addEventListener('DOMContentLoaded', ustawPrzewijanieCen);
-        } else {
+        function uruchomPrzewijanieCen() {
             ustawPrzewijanieCen();
+            // Przełączenie widoku nie zmienia szerokości okna przeglądarki.
+            var obserwator = new MutationObserver(zaplanujPomiar);
+            document.querySelectorAll('.woocommerce ul.products').forEach(function (lista) {
+                obserwator.observe(lista, { attributeFilter: ['class'] });
+            });
+        }
+
+        if ( document.readyState === 'loading' ) {
+            document.addEventListener('DOMContentLoaded', uruchomPrzewijanieCen);
+        } else {
+            uruchomPrzewijanieCen();
         }
 
         window.addEventListener('load', ustawPrzewijanieCen);
@@ -1087,6 +1117,12 @@ function mp_ikona_promocji( $html, $post, $produkt ) {
                 inset 0 1px 0 rgba(255,255,255,0.08);
         }
     }
+    @media (min-width: 576px) {
+        .woocommerce ul.products.products-list-view li.product .mp-loop-countdown {
+            transform: translateX(-50%);
+            transition: none;
+        }
+    }
     .mp-loop-countdown::before {
         content: "";
         position: absolute;
@@ -1173,6 +1209,7 @@ function mp_ikona_promocji( $html, $post, $produkt ) {
     <script>
     (function () {
         var widokMobilny = window.matchMedia('(max-width: 767px), (hover: none) and (pointer: coarse)');
+        var listaDostepna = window.matchMedia('(min-width: 576px)');
 
         function dopelnij(n) { return n < 10 ? '0' + n : String(n); }
 
@@ -1185,7 +1222,8 @@ function mp_ikona_promocji( $html, $post, $produkt ) {
 
             img.parentElement.classList.add('mp-loop-media-wrap');
             var details = card.querySelector('.product-details');
-            var anchor = widokMobilny.matches && details ? details : img.parentElement;
+            var widokListy = listaDostepna.matches && card.closest('ul.products.products-list-view');
+            var anchor = widokMobilny.matches && ! widokListy && details ? details : img.parentElement;
 
             // Na dotyku licznik dziedziczy ruch panelu motywu, bez osobnej animacji.
             timer.classList.toggle('mp-loop-countdown-attached', anchor === details);
@@ -1203,11 +1241,13 @@ function mp_ikona_promocji( $html, $post, $produkt ) {
             document.querySelectorAll('.mp-loop-countdown[data-mp-ready="1"]').forEach(ustawPozycje);
         }
 
-        if ( widokMobilny.addEventListener ) {
-            widokMobilny.addEventListener('change', zmienWidok);
-        } else {
-            widokMobilny.addListener(zmienWidok);
-        }
+        [widokMobilny, listaDostepna].forEach(function (widok) {
+            if ( widok.addEventListener ) {
+                widok.addEventListener('change', zmienWidok);
+            } else {
+                widok.addListener(zmienWidok);
+            }
+        });
 
         function aktualizuj(timer) {
             var koniec = parseInt(timer.getAttribute('data-mp-koniec'), 10);
@@ -1229,7 +1269,10 @@ function mp_ikona_promocji( $html, $post, $produkt ) {
 
         function start() {
             var timery = document.querySelectorAll('.mp-loop-countdown:not([data-mp-ready="1"])');
+            var obserwator = new MutationObserver(zmienWidok);
             timery.forEach(function (timer) {
+                var lista = timer.closest('ul.products');
+                if ( lista ) obserwator.observe(lista, { attributeFilter: ['class'] });
                 timer.setAttribute('data-mp-ready', '1');
                 ustawPozycje(timer);
                 aktualizuj(timer);

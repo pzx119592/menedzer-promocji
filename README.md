@@ -2,13 +2,13 @@
 
 Wtyczka WordPress / WooCommerce przygotowana dla sklepu Poradnik Informatyka.
 
-**Aktualna wersja: 1.4.8.** Repozytorium zawiera kod bieżącej wersji wtyczki, bez archiwów poprzednich wersji, materiałów projektowych i plików testowych.
+**Aktualna wersja: 1.4.9.** Repozytorium zawiera kod bieżącej wersji wtyczki, bez archiwów poprzednich wersji, materiałów projektowych i plików testowych.
 
 ## Pobieranie i instalacja
 
 Gotowy plik instalacyjny znajduje się w sekcji [Releases](https://github.com/pzx119592/menedzer-promocji/releases/latest). Do przeglądania repozytorium i pobierania publicznego wydania nie jest potrzebne konto GitHub.
 
-1. Pobierz załączony do wydania plik `menedzer-promocji-production-1.4.8.zip`.
+1. Pobierz załączony do wydania plik `menedzer-promocji-production-1.4.9.zip`.
 2. W panelu WordPress wybierz **Wtyczki → Dodaj wtyczkę → Wyślij wtyczkę na serwer**.
 3. Wskaż ZIP, zainstaluj i włącz wtyczkę. WooCommerce powinien być zainstalowany i aktywny.
 4. Przy aktualizacji istniejącej instalacji wybierz zastąpienie obecnej wersji. Przed aktualizacją wykonaj kopię plików i bazy danych.
@@ -25,7 +25,7 @@ Do instalacji używaj załącznika z wydania, a nie automatycznego archiwum **So
 - Statystyki oglądających i liczby kupionych egzemplarzy w trakcie promocji.
 - Integracja z LiteSpeed Cache: wywoływanie czyszczenia cache przy obsługiwanych zmianach promocji.
 
-Wersja 1.4.8 powiększa mobilny licznik na kartach produktów i wiąże jego pozycję z panelem tytułu. Desktopowe reguły wyglądu i animacji licznika pozostają bez zmian. Wersja 1.4.7 usunęła przekreślenie kwoty przy informacji o najniższej cenie.
+W wersji 1.4.9 w widoku listy motywu Kadence licznik pozostaje na okładce, a informacja o najniższej cenie jest widoczna bez najeżdżania. Po powrocie do siatki znów działają animacje kafelków.
 
 ## Pliki i technologie
 
